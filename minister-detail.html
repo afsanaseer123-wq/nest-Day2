@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minister Detail</title>
+    <link rel="stylesheet" href="minister-detail.css">
+</head>
+<body>
+    <div class="details">
+    <img id="ministerImage">
+    <h1 id="ministerName"></h1>
+    <h5 id="Department"></h5>
+    <h5 id="District"></h5>
+    <h5 id="Contact"></h5>
+     <p id="ministerDescription"></p>
+
+     <Script>
+        const ministers = {
+
+    "V. D. Satheesan": {
+        image: "https://tse4.mm.bing.net/th/id/OIP.y4T9W6mYtHc8nQ2rH7X8FwHaEK?pid=Api&P=0&h=180",
+        name: "V. D. Satheesan",
+        Department: "Chief Minister & Administration",
+        District: "Ernakulam",
+        Contact: "cm@kerala.gov.in",
+        description: "V. D. Satheesan is the Chief Minister of Kerala and focuses on governance, development, and public welfare initiatives across the state."
+    },
+
+    "P. K. Kunhalikutty": {
+        image: "https://tse1.mm.bing.net/th/id/OIP.zFCBE80J1Vz2oFc9fSW-VwHaEJ?pid=Api&P=0&h=180",
+        name: "P. K. Kunhalikutty",
+        Department: "Industries",
+        District: "Malappuram",
+        Contact: "industries@kerala.gov.in",
+        description: "P. K. Kunhalikutty is a senior political leader working toward industrial growth and economic development in Kerala."
+    },
+
+    "Ramesh Chennithala": {
+        image: "https://tse3.mm.bing.net/th?id=OIF.Wd%2bzwRxHMv7HAfnvaJGAvw&pid=Api&P=0&h=180",
+        name: "Ramesh Chennithala",
+        Department: "Home Affairs",
+        District: "Alappuzha",
+        Contact: "home@kerala.gov.in",
+        description: "Ramesh Chennithala oversees home affairs and focuses on strengthening law enforcement and public safety."
+    },
+
+    "Sunny Joseph": {
+        image: "https://tse1.mm.bing.net/th/id/OIF.rxL9galFZDVPQPDSBhjhbQ?pid=Api&P=0&h=180",
+        name: "Sunny Joseph",
+        Department: "Education",
+        District: "Kannur",
+        Contact: "education@kerala.gov.in",
+        description: "Sunny Joseph works toward improving education standards and student welfare programs in Kerala."
+    },
+
+    "K. Muraleedharan": {
+        image: "https://tse1.mm.bing.net/th/id/OIF.3T2CzQ1olnBULz2UemXTBQ?pid=Api&P=0&h=180",
+        name: "K. Muraleedharan",
+        Department: "Public Works",
+        District: "Thrissur",
+        Contact: "pwd@kerala.gov.in",
+        description: "K. Muraleedharan focuses on infrastructure development and modernization projects across Kerala."
+    },
+
+    "Mons Joseph": {
+        image: "https://tse3.mm.bing.net/th?id=OIF.4hvwlZRaZLrcJO%2bt7ByiKw&pid=Api&P=0&h=180",
+        name: "Mons Joseph",
+        Department: "Water Resources",
+        District: "Kottayam",
+        Contact: "water@kerala.gov.in",
+        description: "Mons Joseph manages water resource and irrigation projects for sustainable development."
+    },
+
+    "Shibu Baby John": {
+        image: "https://tse3.mm.bing.net/th?id=OIF.dJccnlPdPGu7%2fU2WMmcoqw&pid=Api&P=0&h=180",
+        name: "Shibu Baby John",
+        Department: "Labour",
+        District: "Kollam",
+        Contact: "labour@kerala.gov.in",
+        description: "Shibu Baby John works toward employment generation and labour welfare initiatives."
+    },
+
+    "Anoop Jacob": {
+        image: "https://tse4.mm.bing.net/th/id/OIF.LGGtuW9rO51o6FzlIcIMoQ?pid=Api&P=0&h=180",
+        name: "Anoop Jacob",
+        Department: "Food & Civil Supplies",
+        District: "Ernakulam",
+        Contact: "food@kerala.gov.in",
+        description: "Anoop Jacob manages food distribution and consumer welfare programs across Kerala."
+    },
+
+    "C. P. John": {
+        image: "https://tse2.mm.bing.net/th/id/OIP.EU8EqAZ50AJpsWbYCcuqewHaEk?pid=Api&P=0&h=180",
+        name: "C. P. John",
+        Department: "Revenue",
+        District: "Ernakulam",
+        Contact: "revenue@kerala.gov.in",
+        description: "C. P. John handles revenue administration and public governance matters."
+    },
+
+    "A. P. Anil Kumar": {
+        image: "https://tse1.mm.bing.net/th/id/OIP.pu17KFNoUkfFfAoiKhs0rwHaEc?pid=Api&P=0&h=180",
+        name: "A. P. Anil Kumar",
+        Department: "Rural Development",
+        District: "Malappuram",
+        Contact: "rural@kerala.gov.in",
+        description: "A. P. Anil Kumar focuses on rural welfare and sustainable development initiatives."
+    },
+
+    "N. Samsudheen": {
+        image: "https://tse3.mm.bing.net/th/id/OIP.K8iSvjgBjHahQ5rZMoDOzwHaEc?pid=Api&P=0&h=180",
+        name: "N. Samsudheen",
+        Department: "Social Justice",
+        District: "Kozhikode",
+        Contact: "social@kerala.gov.in",
+        description: "N. Samsudheen works on social welfare and inclusive development programs."
+    },
+
+    "P. C. Vishnunath": {
+        image: "https://tse4.mm.bing.net/th/id/OIP.X5lVsT5Xu6ET50buv6bz-gHaEL?pid=Api&P=0&h=180",
+        name: "P. C. Vishnunath",
+        Department: "Youth Affairs",
+        District: "Ernakulam",
+        Contact: "youth@kerala.gov.in",
+        description: "P. C. Vishnunath promotes youth empowerment and educational opportunities."
+    },
+
+    "Roji M. John": {
+        image: "https://tse4.mm.bing.net/th/id/OIF.GsnSbPRm0uVCb3wtXiBbWg?pid=Api&P=0&h=180",
+        name: "Roji M. John",
+        Department: "Transport",
+        District: "Ernakulam",
+        Contact: "transport@kerala.gov.in",
+        description: "Roji M. John focuses on transportation and public infrastructure development."
+    },
+
+    "Bindu Krishna": {
+        image: "https://tse2.mm.bing.net/th/id/OIF.FIjy97XeaXW7aFPSmx2mFQ?pid=Api&P=0&h=180",
+        name: "Bindu Krishna",
+        Department: "Women & Child Welfare",
+        District: "Kollam",
+        Contact: "women@kerala.gov.in",
+        description: "Bindu Krishna supports women empowerment and child welfare initiatives in Kerala."
+    },
+
+    "M. Liju": {
+        image: "https://tse2.mm.bing.net/th/id/OIP.X7mQ9L2vR4pT8nK5fD3WQHaEK?pid=Api&P=0&h=180",
+        name: "M. Liju",
+        Department: "Local Self Government",
+        District: "Thrissur",
+        Contact: "lsgd@kerala.gov.in",
+        description: "M. Liju works toward improving local governance and civic administration."
+    },
+
+    "K. M. Shaji": {
+        image: "https://tse4.mm.bing.net/th/id/OIP.q7F4M8kN2xR5vT9L3pD6HgHaEK?pid=Api&P=0&h=180",
+        name: "K. M. Shaji",
+        Department: "Higher Education",
+        District: "Kannur",
+        Contact: "higheredu@kerala.gov.in",
+        description: "K. M. Shaji focuses on higher education reforms and academic development."
+    },
+
+    "P. K. Basheer": {
+        image: "https://tse1.mm.bing.net/th/id/OIP.Y5mN8R2pT7L4xQ9kF3vD6QHaEK?pid=Api&P=0&h=180",
+        name: "P. K. Basheer",
+        Department: "Health",
+        District: "Malappuram",
+        Contact: "health@kerala.gov.in",
+        description: "P. K. Basheer works toward strengthening healthcare and public medical services."
+    },
+
+    "V. E. Abdul Gafoor": {
+        image: "https://tse2.mm.bing.net/th/id/OIP.Z6nP4Q7mX3kT8L5vR2fD1AHaEK?pid=Api&P=0&h=180",
+        name: "V. E. Abdul Gafoor",
+        Department: "Minority Welfare",
+        District: "Kasaragod",
+        Contact: "minority@kerala.gov.in",
+        description: "V. E. Abdul Gafoor focuses on minority welfare and inclusive development programs."
+    },
+
+    "T. Siddique": {
+        image: "https://tse3.mm.bing.net/th/id/OIP.F7mQ2L8pR5vT9kX4nD6HgHaEK?pid=Api&P=0&h=180",
+        name: "T. Siddique",
+        Department: "Sports & Youth Affairs",
+        District: "Kozhikode",
+        Contact: "sports@kerala.gov.in",
+        description: "T. Siddique promotes sports activities and youth development initiatives."
+    },
+
+    "K. A. Thulasi": {
+        image: "https://tse4.mm.bing.net/th/id/OIP.R8mP5L2xT7vQ4nK9fD3WgHaEK?pid=Api&P=0&h=180",
+        name: "K. A. Thulasi",
+        Department: "Women Development",
+        District: "Palakkad",
+        Contact: "women@kerala.gov.in",
+        description: "K. A. Thulasi supports women empowerment and community welfare projects."
+    },
+
+    "O. J. Janeesh": {
+        image: "https://tse1.mm.bing.net/th/id/OIP.N4mQ7L2pR8vT5kX3fD6HgHaEK?pid=Api&P=0&h=180",
+        name: "O. J. Janeesh",
+        Department: "Public Administration",
+        District: "Kannur",
+        Contact: "admin@kerala.gov.in",
+        description: "O. J. Janeesh works toward improving administrative efficiency and citizen services."
+    }
+
+
+        };
+        const params = new URLSearchParams(window.location.search);
+
+const name = params.get("name");
+
+const minister = ministers[name];
+
+if (minister) {
+
+document.getElementById("ministerImage").src = minister.image;
+
+document.getElementById("ministerName").innerText =
+minister.name;
+
+document.getElementById("Department").innerText =
+"Department : " + minister.Department;
+
+document.getElementById("District").innerText =
+"District : " + minister.District;
+
+document.getElementById("Contact").innerText =
+"Contact : " + minister.Contact;
+
+document.getElementById("ministerDescription").innerText =
+minister.description;
+
+} else {
+
+document.querySelector(".details").innerHTML =
+"<h1>Minister Not Found</h1>";
+
+}
+     </Script>
+    </div>
+</body>
+</html>
